@@ -1,0 +1,10 @@
+/secrets/
+/output/
+/backup/
+/config/autostart
+/config/emu*/autostart
+/runtime-mounts.json
+/migration.json
+/deployment.json
+__pycache__/
+/state/

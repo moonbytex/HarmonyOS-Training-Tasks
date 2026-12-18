@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HDC_PORT="${HDC_PORT:-10001}"
+EMULATOR_NAME="${EMULATOR_NAME:-linux_smoke_api26}"
+
+if ss -ltnH "sport = :$HDC_PORT" | grep -q .; then
+  echo "Port $HDC_PORT is already in use; refusing to start a second instance." >&2
+  exit 1
+fi
+exec /opt/harmony-emulator/Emulator \
+  -start "$EMULATOR_NAME" \
+  -instancePath /home/emulator/instances \
+  -imageRoot /opt/harmony-images \
+  -bootMode coldboot -hdcPort "$HDC_PORT"
